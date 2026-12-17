@@ -1,7 +1,7 @@
 # Code Coverage Workflow
 #
 # This workflow measures and reports code coverage to ensure comprehensive testing.
-# It runs on every push/PR to master branch.
+# It runs on every push/PR to main branch.
 #
 # What it does:
 # 1. Runs all tests with coverage reporting enabled
@@ -16,9 +16,9 @@ name: Code Coverage
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
-    branches: [master]
+    branches: [main]
 
 jobs:
   coverage:

@@ -1,7 +1,7 @@
 # Package Test Workflow
 #
 # This workflow tests that the published package works correctly when installed by users.
-# It runs on every push/PR to master branch.
+# It runs on every push/PR to main branch.
 #
 # What it does:
 # 1. Builds the package using the current code
@@ -16,9 +16,9 @@ name: Package Test
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
-    branches: [master]
+    branches: [main]
 
 jobs:
   test:
