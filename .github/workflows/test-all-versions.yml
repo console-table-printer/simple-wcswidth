@@ -4,10 +4,10 @@
 # It runs on every push/PR to main branch.
 #
 # What it does:
-# 1. Builds the package once using Node.js 26.x (latest)
+# 1. Builds the package using Node.js 26.x (latest) on Ubuntu and Windows
 # 2. Creates a tarball package using 'yarn pack'
 # 3. Tests the built package on multiple Node.js versions (16.x, 18.x, 20.x, 22.x, 24.x, 26.x)
-# 4. Verifies the package can be installed and used correctly on each version
+# 4. Verifies the package can be installed and used correctly on each version, on Ubuntu and Windows
 # 5. Uses artifacts to share the built package between jobs efficiently
 #
 # This ensures compatibility across different Node.js environments and catches
@@ -23,7 +23,11 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
     steps:
       - uses: actions/checkout@v7
 
@@ -31,7 +35,6 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 26.x
-          registry-url: 'https://registry.npmjs.org'
 
       - name: Install all dependencies
         run: yarn install --frozen-lockfile
@@ -48,7 +51,7 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
-          name: package-dist
+          name: package-dist-${{ matrix.os }}
           path: |
             simple-wcswidth-*.tgz
             test/githubActionsTest/package-test.js
@@ -56,9 +59,10 @@ jobs:
 
   test:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
+        os: [ubuntu-latest, windows-latest]
         node-version: [16.x, 18.x, 20.x, 22.x, 24.x, 26.x]
       fail-fast: false
 
@@ -73,9 +77,10 @@ jobs:
       - name: Download build artifact
         uses: actions/download-artifact@v8
         with:
-          name: package-dist
+          name: package-dist-${{ matrix.os }}
 
       - name: Test package
+        shell: bash
         run: |
           mkdir test-pkg && cd test-pkg
           mv ../simple-wcswidth-*.tgz ./
