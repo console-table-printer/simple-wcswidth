@@ -1,5 +1,5 @@
 <h1 align="center">simple-wcswidth</h1>
-<h3 align="center"> 🖥️ 💬 Simplified JS/TS implementation of wcwidth/wcswidth written by Markus Kuhn in C</h3>
+<h3 align="center"> 🖥️ 💬 JS/TS implementation of wcwidth/wcswidth, based on Markus Kuhn's C code and extended for emoji</h3>
 
 [![codecov](https://codecov.io/gh/console-table-printer/simple-wcswidth/graph/badge.svg?token=X4QPKTCB6A)](https://codecov.io/gh/console-table-printer/simple-wcswidth)
 [![npm version](https://badge.fury.io/js/simple-wcswidth.svg)](https://badge.fury.io/js/simple-wcswidth)
@@ -22,11 +22,15 @@ const { wcswidth, wcwidth } = require('simple-wcswidth');
 console.log(wcswidth('Yes 重要')); // 8
 console.log(wcswidth('请你')); // 4
 console.log(wcswidth('Hi')); // 2
+console.log(wcswidth('Done ✅')); // 7
 
 console.log(wcwidth('请'.charCodeAt(0))); // 2
 ```
 
-# What is simplified here?
+# How does it differ from the original?
+
+On top of Kuhn's rules, emoji shown as pictures by default (such as ✅ and 🚀) are 2 columns wide. Joined emoji (such as 👨‍👩‍👧) are still counted part by part.
+
 
 In the original [C code](https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c) there were 2 versions of `wcswidth()` I have included here only for first one, which is applicable for general use.
 

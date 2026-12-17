@@ -1,4 +1,5 @@
 import combining from './non-spacing-chars';
+import emoji from './emoji-chars';
 import bisearch from './binary-search';
 
 /* The following two functions define the column width of an ISO 10646
@@ -29,6 +30,9 @@ import bisearch from './binary-search';
  *      ISO 8859-1 and WGL4 characters, Unicode control characters,
  *      etc.) have a column width of 1.
  *
+ * Beyond the original C code, emoji that are shown as pictures by default have
+ * a column width of 2.
+ *
  * This implementation assumes that wchar_t characters are encoded
  * in ISO 10646.
  */
@@ -47,7 +51,11 @@ const mk_wcwidth = (ucs: number): number => {
     return 0;
   }
 
-  /* if we arrive here, ucs is not a combining or C0/C1 control character */
+  if (bisearch(ucs, emoji, emoji.length - 1)) {
+    return 2;
+  }
+
+  /* if we arrive here, ucs is not a combining, control or emoji character */
 
   return (
     1 +
