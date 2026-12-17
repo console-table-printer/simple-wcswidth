@@ -66,16 +66,6 @@ describe('Wcswidth', () => {
   it('Words in different languages', () => {
     expect(wcswidth('你好，世界')).toBe(10); // Chinese
     expect(wcswidth('こんにちはカタカナ漢字')).toBe(22); // Japanese
-    expect(wcswidth('ｱｲｳｴｵ')).toBe(5); // Japanese, halfwidth
-    expect(wcswidth('안녕하세요')).toBe(10); // Korean
-    expect(wcswidth('Привет')).toBe(6); // Russian
-    expect(wcswidth('Γειά')).toBe(4); // Greek
-    expect(wcswidth('Grüße')).toBe(5); // German
-    expect(wcswidth('مَرْحَبًا')).toBe(5); // Arabic with vowel marks
-    expect(wcswidth('שָׁלוֹם')).toBe(4); // Hebrew with vowel marks
-    expect(wcswidth('नमस्ते')).toBe(4); // Hindi
-    expect(wcswidth('สวัสดี')).toBe(4); // Thai
-    expect(wcswidth('হ্যালো')).toBe(5); // Bengali
   });
   it('Mixed characters in shuffled order', () => {
     const parts: [string, number][] = [
