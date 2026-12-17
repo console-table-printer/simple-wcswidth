@@ -32,54 +32,22 @@ console.log(wcwidth('🚀'.codePointAt(0))); // 2
 # Widths by case
 
 ```js
-// 1 column
 console.log(wcswidth('a')); // 1
-console.log(wcswidth('ｱ')); // 1, halfwidth katakana
-console.log(wcswidth('𝐀')); // 1, math bold A, above U+FFFF
-console.log(wcswidth('✔')); // 1, shown as text by default
-
-// 2 columns
-console.log(wcswidth('중')); // 2, Korean
-console.log(wcswidth('Ａ')); // 2, fullwidth A
-console.log(wcswidth('𠀀')); // 2, rare CJK ideograph
-console.log(wcswidth('⭐')); // 2, emoji
-console.log(wcswidth('🇩🇪')); // 2, flag made of two letters of width 1
-
-// 0 columns
-console.log(wcswidth('\u0301')); // 0, combining accent
-console.log(wcswidth('\u200B')); // 0, zero width space
+console.log(wcswidth('중')); // 2
 console.log(wcswidth('e\u0301')); // 1, é written as e + accent
-
-// control characters
-console.log(wcswidth('a\tb')); // -1
+console.log(wcswidth('a\tb')); // -1, control character
 ```
 
 ## Pitfalls
 
-These cases return a width that may not match what you see on screen.
-
 ```js
-// joined or modified emoji are counted part by part
-console.log(wcswidth('👍🏽')); // 4, thumbs up + skin tone
-console.log(wcswidth('👨‍👩‍👧')); // 6, three people joined into one family
-console.log(wcswidth('🏳️‍🌈')); // 3, white flag + rainbow
-
-// the emoji variation selector is ignored
+console.log(wcswidth('👍🏽')); // 4, emoji and skin tone are counted separately
+console.log(wcswidth('👨‍👩‍👧')); // 6, joined emoji are counted part by part
 console.log(wcswidth('❤️')); // 1, usually drawn 2 wide
-console.log(wcswidth('1️⃣')); // 1, usually drawn 2 wide
-
-// the combining character table is from Unicode 5.0
-console.log(wcswidth('\u08E3')); // 1, a newer combining mark, should be 0
-
-// ANSI color codes contain a control character, so remove them first
-console.log(wcswidth('\u001b[31mred\u001b[0m')); // -1
-console.log(wcswidth('a\nb')); // -1, same for newlines
+console.log(wcswidth('\u001b[31mred\u001b[0m')); // -1, remove color codes first
 ```
 
-Also:
-
-- Emoji newer than your Node.js or browser's Unicode version count as 1.
-- "Ambiguous width" characters such as `α` and `±` count as 1, but some East Asian terminals draw them 2 wide.
+Emoji newer than your Node.js or browser's Unicode version count as 1, and so do combining marks added after Unicode 5.0.
 
 # How does it differ from the original?
 
