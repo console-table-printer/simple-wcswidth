@@ -66,7 +66,7 @@ console.log(wcswidth('❤️')); // 1, the emoji variation selector is ignored
 
 # How does it differ from the original?
 
-On top of Kuhn's rules, emoji shown as pictures by default (such as ✅ and 🚀) are 2 columns wide.
+On top of Kuhn's rules, emoji shown as pictures by default (such as ✅ and 🚀) are 2 columns wide. Which characters are emoji comes from the JavaScript engine (`\p{Emoji_Presentation}`), so the newest emoji need a recent Node.js or browser.
 
 In the original [C code](https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c) there are 2 versions of `wcswidth()`. Only the first one, for general use, is included here.
 
@@ -127,5 +127,3 @@ http://www.unicode.org/unicode/reports/tr11/
 MIT
 
 The original Code written in C was very permissive. You can find it here [Code](http://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c)
-
-The emoji table is generated from [Unicode 18.0.0 data](https://www.unicode.org/Public/18.0.0/ucd/), Copyright © Unicode, Inc., under the [Unicode License V3](LICENSE-UNICODE).

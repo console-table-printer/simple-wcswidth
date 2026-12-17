@@ -1,5 +1,4 @@
 import combining from './non-spacing-chars';
-import emoji from './emoji-chars';
 import bisearch from './binary-search';
 
 /* The following two functions define the column width of an ISO 10646
@@ -37,6 +36,9 @@ import bisearch from './binary-search';
  * in ISO 10646.
  */
 
+// regional indicators are Emoji_Presentation too, but narrow on their own
+const emoji = /(?!\p{Regional_Indicator})\p{Emoji_Presentation}/u;
+
 const mk_wcwidth = (ucs: number): number => {
   /* test for 8-bit control characters */
   if (ucs === 0) {
@@ -51,7 +53,12 @@ const mk_wcwidth = (ucs: number): number => {
     return 0;
   }
 
-  if (bisearch(ucs, emoji, emoji.length - 1)) {
+  // range check: skips the regex for most text, and invalid code points would throw
+  if (
+    ucs >= 0x231a &&
+    ucs <= 0x1ffff &&
+    emoji.test(String.fromCodePoint(ucs))
+  ) {
     return 2;
   }
 
