@@ -23,16 +23,54 @@ console.log(wcswidth('请你')); // 4
 console.log(wcswidth('Hi')); // 2
 console.log(wcswidth('Done ✅')); // 7
 
-console.log(wcwidth('请'.charCodeAt(0))); // 2
+console.log(wcwidth('请'.codePointAt(0))); // 2
+console.log(wcwidth('🚀'.codePointAt(0))); // 2
+```
+
+`wcwidth()` takes a code point, so use `codePointAt(0)`. `charCodeAt(0)` returns only half of a character such as 🚀.
+
+# Widths by case
+
+```js
+// 1 column
+console.log(wcswidth('a')); // 1
+console.log(wcswidth('ｱ')); // 1, halfwidth katakana
+console.log(wcswidth('𝐀')); // 1, math bold A, above U+FFFF
+console.log(wcswidth('✔')); // 1, shown as text by default
+
+// 2 columns
+console.log(wcswidth('중')); // 2, Korean
+console.log(wcswidth('Ａ')); // 2, fullwidth A
+console.log(wcswidth('𠀀')); // 2, rare CJK ideograph
+console.log(wcswidth('⭐')); // 2, emoji
+console.log(wcswidth('🇩🇪')); // 2, flag made of two letters of width 1
+
+// 0 columns
+console.log(wcswidth('\u0301')); // 0, combining accent
+console.log(wcswidth('\u200B')); // 0, zero width space
+console.log(wcswidth('e\u0301')); // 1, é written as e + accent
+
+// control characters
+console.log(wcswidth('a\tb')); // -1
+```
+
+## Known limits
+
+Terminals often draw these differently from what is returned here.
+
+```js
+console.log(wcswidth('👍🏽')); // 4, emoji and skin tone are counted separately
+console.log(wcswidth('👨‍👩‍👧')); // 6, three joined emoji are counted separately
+console.log(wcswidth('❤️')); // 1, the emoji variation selector is ignored
 ```
 
 # How does it differ from the original?
 
-On top of Kuhn's rules, emoji shown as pictures by default (such as ✅ and 🚀) are 2 columns wide. Joined emoji (such as 👨‍👩‍👧) are still counted part by part.
+On top of Kuhn's rules, emoji shown as pictures by default (such as ✅ and 🚀) are 2 columns wide.
 
-In the original [C code](https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c) there were 2 versions of `wcswidth()` I have included here only for first one, which is applicable for general use.
+In the original [C code](https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c) there are 2 versions of `wcswidth()`. Only the first one, for general use, is included here.
 
-About the second one(WHICH I DIDNT INCLUDE HERE), useful for users of CJK legacy encodings who want to migrate to UCS without changing the traditional terminal character-width behaviour. It is not otherwise recommended for general use.
+The second one (not included here) is useful for users of CJK legacy encodings who want to migrate to UCS without changing the traditional terminal character-width behaviour. It is not otherwise recommended for general use.
 
 # Info Taken from Markus Kuhn's [C code](https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c)
 
