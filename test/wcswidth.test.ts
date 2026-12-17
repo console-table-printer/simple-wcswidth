@@ -44,4 +44,16 @@ describe('Wcswidth', () => {
     expect(wcswidth('e\u0301')).toBe(1); // e with acute accent
     expect(wcswidth('a\u0308')).toBe(1); // a with umlaut
   });
+  it('Characters above U+FFFF count once, as in wcwidth.c', () => {
+    expect(wcswidth('\u845B\u{E0100}')).toBe(2); // CJK + variation selector
+    expect(
+      wcswidth(
+        '\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}'
+      )
+    ).toBe(1); // flag + tag characters
+    expect(wcswidth('\u{1D167}')).toBe(0); // combining mark
+    expect(wcswidth('\u{1D400}')).toBe(1); // math bold A
+    expect(wcswidth('\u{20000}')).toBe(2); // CJK Extension B
+    expect(wcswidth('a\u{1D400}重')).toBe(4); // mixed
+  });
 });

@@ -3,10 +3,9 @@ import mk_wcwidth from './wcwidth';
 const mk_wcswidth = (pwcs: string) => {
   let width = 0;
 
-  // eslint-disable-next-line no-plusplus
-  for (let i = 0; i < pwcs.length; i++) {
-    const charCode = pwcs.charCodeAt(i);
-    const w = mk_wcwidth(charCode);
+  // by code point, not UTF-16 unit, like wchar_t in the original C
+  for (const char of pwcs) {
+    const w = mk_wcwidth(char.codePointAt(0) as number);
     if (w < 0) {
       return -1;
     }
