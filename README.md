@@ -38,17 +38,6 @@ console.log(wcswidth('e\u0301')); // 1, é written as e + accent
 console.log(wcswidth('a\tb')); // -1, control character
 ```
 
-## Pitfalls
-
-```js
-console.log(wcswidth('👍🏽')); // 4, emoji and skin tone are counted separately
-console.log(wcswidth('👨‍👩‍👧')); // 6, joined emoji are counted part by part
-console.log(wcswidth('❤️')); // 1, usually drawn 2 wide
-console.log(wcswidth('\u001b[31mred\u001b[0m')); // -1, remove color codes first
-```
-
-Emoji newer than your Node.js or browser's Unicode version count as 1, and so do combining marks added after Unicode 5.0.
-
 # How does it differ from the original?
 
 On top of Kuhn's rules, emoji shown as pictures by default (such as ✅ and 🚀) are 2 columns wide. Which characters are emoji comes from the JavaScript engine (`\p{Emoji_Presentation}`), so the newest emoji need a recent Node.js or browser.
