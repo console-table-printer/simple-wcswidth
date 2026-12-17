@@ -63,4 +63,48 @@ describe('Wcswidth', () => {
     expect(wcswidth('\u{20000}')).toBe(2); // CJK Extension B
     expect(wcswidth('a\u{1D400}重')).toBe(4); // mixed
   });
+  it('Words in different languages', () => {
+    expect(wcswidth('你好，世界')).toBe(10); // Chinese
+    expect(wcswidth('こんにちはカタカナ漢字')).toBe(22); // Japanese
+    expect(wcswidth('ｱｲｳｴｵ')).toBe(5); // Japanese, halfwidth
+    expect(wcswidth('안녕하세요')).toBe(10); // Korean
+    expect(wcswidth('Привет')).toBe(6); // Russian
+    expect(wcswidth('Γειά')).toBe(4); // Greek
+    expect(wcswidth('Grüße')).toBe(5); // German
+    expect(wcswidth('مَرْحَبًا')).toBe(5); // Arabic with vowel marks
+    expect(wcswidth('שָׁלוֹם')).toBe(4); // Hebrew with vowel marks
+    expect(wcswidth('नमस्ते')).toBe(4); // Hindi
+    expect(wcswidth('สวัสดี')).toBe(4); // Thai
+    expect(wcswidth('হ্যালো')).toBe(5); // Bengali
+  });
+  it('Mixed characters in shuffled order', () => {
+    const parts: [string, number][] = [
+      ...['a', 'Z', '7', ' ', 'ß', 'Ж', 'λ', 'ｱ', '✔', '𝐀'].map(
+        (c): [string, number] => [c, 1]
+      ),
+      ...['中', '龍', 'ひ', 'カ', '한', 'Ａ', '𠀀'].map(
+        (c): [string, number] => [c, 2]
+      ),
+      ...['✅', '⭐', '⚡', '🚀', '😂', '🎉', '🐍', '🍕', '🌍', '🥑'].map(
+        (c): [string, number] => [c, 2]
+      ),
+      ...['\u0301', '\u200B', '\u200D'].map((c): [string, number] => [c, 0]),
+    ];
+    // fixed seed, so a failure can be reproduced
+    let seed = 1;
+    const random = () => {
+      seed = (seed * 48271) % 2147483647;
+      return seed / 2147483647;
+    };
+
+    for (let round = 0; round < 100; round += 1) {
+      const picked = Array.from(
+        { length: 20 },
+        () => parts[Math.floor(random() * parts.length)]
+      );
+      const text = picked.map(([c]) => c).join('');
+      const width = picked.reduce((sum, [, w]) => sum + w, 0);
+      expect([text, wcswidth(text)]).toEqual([text, width]);
+    }
+  });
 });
