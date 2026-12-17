@@ -1,7 +1,7 @@
 # Performance Testing Workflow
 #
 # This workflow runs performance benchmarks to ensure the library remains fast and efficient.
-# It runs on every push/PR to main/master and can be triggered manually.
+# It runs on every push/PR to main and can be triggered manually.
 #
 # What it measures:
 # 1. wcwidth function performance - how fast single character width calculation is
@@ -16,9 +16,9 @@ name: Performance Testing
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
-    branches: [main, master]
+    branches: [main]
   workflow_dispatch: # Allow manual trigger
 
 jobs:

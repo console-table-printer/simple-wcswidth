@@ -1,7 +1,7 @@
 # Code Quality Workflow
 #
 # This workflow ensures code quality and consistency across the codebase.
-# It runs on every push to master and on pull request events (opened, updated, reopened).
+# It runs on every push to main and on pull request events (opened, updated, reopened).
 #
 # What it checks:
 # 1. Linting - Ensures code follows style guidelines and catches potential issues
@@ -14,7 +14,7 @@ name: Code Quality
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
     types: [opened, synchronize, reopened]
 

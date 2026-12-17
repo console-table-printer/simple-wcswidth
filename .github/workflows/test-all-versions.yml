@@ -1,7 +1,7 @@
 # Test All Node.js Versions Workflow
 #
 # This workflow ensures the package works correctly across all supported Node.js versions.
-# It runs on every push/PR to master branch.
+# It runs on every push/PR to main branch.
 #
 # What it does:
 # 1. Builds the package once using Node.js 22.x (latest)
@@ -17,9 +17,9 @@ name: Test All Node.js Versions
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
-    branches: [master]
+    branches: [main]
 
 jobs:
   build:
