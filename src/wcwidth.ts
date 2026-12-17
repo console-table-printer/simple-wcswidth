@@ -53,7 +53,8 @@ const mk_wcwidth = (ucs: number): number => {
     return 0;
   }
 
-  // range checks skip the regex for most text, including CJK; invalid code points would throw
+  // just a safety range check to run faster: most text, including CJK, never reaches the regex,
+  // and invalid code points cannot make String.fromCodePoint throw
   if (
     ((ucs >= 0x231a && ucs <= 0x2b55) || (ucs >= 0x1f004 && ucs <= 0x1ffff)) &&
     emoji.test(String.fromCodePoint(ucs))
