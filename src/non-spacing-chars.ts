@@ -1,6 +1,6 @@
 import { Interval } from './models';
 
-/* Copied from Markus Kuhn's wcwidth.c (Unicode 5.0), free to use for any purpose:
+/* Copied from Markus Kuhn's wcwidth.c (Unicode 5.0):
  * https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c
  */
 /* sorted list of non-overlapping intervals of non-spacing characters */
