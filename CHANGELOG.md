@@ -1,3 +1,9 @@
+## [1.1.3](https://github.com/console-table-printer/simple-wcswidth/compare/v1.1.2...v1.1.3) (2026-12-17)
+
+### Bug Fixes
+
+* publish a release through npm trusted publishing ([e5b9136](https://github.com/console-table-printer/simple-wcswidth/commit/e5b91361c468201c2d767165c72e05d4a4a305ad))
+
 ## [1.1.2](https://github.com/console-table-printer/simple-wcswidth/compare/v1.1.1...v1.1.2) (2025-06-26)
 
 
