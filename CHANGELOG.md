@@ -1,3 +1,9 @@
+# [1.2.0](https://github.com/console-table-printer/simple-wcswidth/compare/v1.1.3...v1.2.0) (2026-12-17)
+
+### Features
+
+* measure emoji and characters above U+FFFF correctly ([#32](https://github.com/console-table-printer/simple-wcswidth/issues/32)) ([0e05c01](https://github.com/console-table-printer/simple-wcswidth/commit/0e05c0141e757bd916dc59be4ef07a3255f32b7d))
+
 ## [1.1.3](https://github.com/console-table-printer/simple-wcswidth/compare/v1.1.2...v1.1.3) (2026-12-17)
 
 ### Bug Fixes
