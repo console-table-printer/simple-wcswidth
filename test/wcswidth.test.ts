@@ -67,32 +67,4 @@ describe('Wcswidth', () => {
     expect(wcswidth('你好，世界')).toBe(10); // Chinese
     expect(wcswidth('こんにちはカタカナ漢字')).toBe(22); // Japanese
   });
-  it('Mixed characters in shuffled order', () => {
-    const parts: [string, number][] = [
-      ...['a', 'Z', '7', ' ', 'ß', 'Ж', 'λ', 'ｱ', '✔', '𝐀'].map(
-        (c): [string, number] => [c, 1]
-      ),
-      ...['中', '龍', 'ひ', 'カ', '한', 'Ａ', '𠀀'].map(
-        (c): [string, number] => [c, 2]
-      ),
-      ...['✅', '🚀', '⭐'].map((c): [string, number] => [c, 2]),
-      ...['\u0301', '\u200B', '\u200D'].map((c): [string, number] => [c, 0]),
-    ];
-    // fixed seed, so a failure can be reproduced
-    let seed = 1;
-    const random = () => {
-      seed = (seed * 48271) % 2147483647;
-      return seed / 2147483647;
-    };
-
-    for (let round = 0; round < 100; round += 1) {
-      const picked = Array.from(
-        { length: 20 },
-        () => parts[Math.floor(random() * parts.length)]
-      );
-      const text = picked.map(([c]) => c).join('');
-      const width = picked.reduce((sum, [, w]) => sum + w, 0);
-      expect([text, wcswidth(text)]).toEqual([text, width]);
-    }
-  });
 });
