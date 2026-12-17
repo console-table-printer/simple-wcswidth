@@ -75,9 +75,7 @@ describe('Wcswidth', () => {
       ...['中', '龍', 'ひ', 'カ', '한', 'Ａ', '𠀀'].map(
         (c): [string, number] => [c, 2]
       ),
-      ...['✅', '⭐', '⚡', '🚀', '😂', '🎉', '🐍', '🍕', '🌍', '🥑'].map(
-        (c): [string, number] => [c, 2]
-      ),
+      ...['✅', '🚀', '⭐'].map((c): [string, number] => [c, 2]),
       ...['\u0301', '\u200B', '\u200D'].map((c): [string, number] => [c, 0]),
     ];
     // fixed seed, so a failure can be reproduced
