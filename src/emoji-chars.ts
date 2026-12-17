@@ -1,6 +1,10 @@
 import { Interval } from './models';
 
-/* Emoji_Presentation characters with East_Asian_Width W or F, Unicode 18.0.0 */
+/* Emoji_Presentation characters with East_Asian_Width W or F, from:
+ * https://www.unicode.org/Public/18.0.0/ucd/emoji/emoji-data.txt
+ * https://www.unicode.org/Public/18.0.0/ucd/EastAsianWidth.txt
+ * Data Copyright © Unicode, Inc., used under the Unicode License V3 (see LICENSE-UNICODE).
+ */
 const emoji: Interval[] = [
   { first: 0x231a, last: 0x231b },
   { first: 0x23e9, last: 0x23ec },

@@ -6,7 +6,6 @@
 [![install size](https://packagephobia.now.sh/badge?p=simple-wcswidth@latest)](https://packagephobia.now.sh/result?p=simple-wcswidth)
 [![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://github.com/semantic-release/semantic-release)
 
-
 # Why another wcswidth?
 
 1. 💙 Types included
@@ -30,7 +29,6 @@ console.log(wcwidth('请'.charCodeAt(0))); // 2
 # How does it differ from the original?
 
 On top of Kuhn's rules, emoji shown as pictures by default (such as ✅ and 🚀) are 2 columns wide. Joined emoji (such as 👨‍👩‍👧) are still counted part by part.
-
 
 In the original [C code](https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c) there were 2 versions of `wcswidth()` I have included here only for first one, which is applicable for general use.
 
@@ -91,3 +89,5 @@ http://www.unicode.org/unicode/reports/tr11/
 MIT
 
 The original Code written in C was very permissive. You can find it here [Code](http://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c)
+
+The emoji table is generated from [Unicode 18.0.0 data](https://www.unicode.org/Public/18.0.0/ucd/), Copyright © Unicode, Inc., under the [Unicode License V3](LICENSE-UNICODE).

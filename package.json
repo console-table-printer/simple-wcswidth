@@ -21,7 +21,8 @@
   ],
   "files": [
     "dist",
-    "index.d.ts"
+    "index.d.ts",
+    "LICENSE-UNICODE"
   ],
   "devDependencies": {
     "@eslint/js": "^10.0.1",
