@@ -54,15 +54,32 @@ console.log(wcswidth('e\u0301')); // 1, é written as e + accent
 console.log(wcswidth('a\tb')); // -1
 ```
 
-## Known limits
+## Pitfalls
 
-Terminals often draw these differently from what is returned here.
+These cases return a width that may not match what you see on screen.
 
 ```js
-console.log(wcswidth('👍🏽')); // 4, emoji and skin tone are counted separately
-console.log(wcswidth('👨‍👩‍👧')); // 6, three joined emoji are counted separately
-console.log(wcswidth('❤️')); // 1, the emoji variation selector is ignored
+// joined or modified emoji are counted part by part
+console.log(wcswidth('👍🏽')); // 4, thumbs up + skin tone
+console.log(wcswidth('👨‍👩‍👧')); // 6, three people joined into one family
+console.log(wcswidth('🏳️‍🌈')); // 3, white flag + rainbow
+
+// the emoji variation selector is ignored
+console.log(wcswidth('❤️')); // 1, usually drawn 2 wide
+console.log(wcswidth('1️⃣')); // 1, usually drawn 2 wide
+
+// the combining character table is from Unicode 5.0
+console.log(wcswidth('\u08E3')); // 1, a newer combining mark, should be 0
+
+// ANSI color codes contain a control character, so remove them first
+console.log(wcswidth('\u001b[31mred\u001b[0m')); // -1
+console.log(wcswidth('a\nb')); // -1, same for newlines
 ```
+
+Also:
+
+- Emoji newer than your Node.js or browser's Unicode version count as 1.
+- "Ambiguous width" characters such as `α` and `±` count as 1, but some East Asian terminals draw them 2 wide.
 
 # How does it differ from the original?
 
