@@ -6,7 +6,7 @@
 # What it does:
 # 1. Builds the package once using Node.js 26.x (latest)
 # 2. Creates a tarball package using 'yarn pack'
-# 3. Tests the built package on multiple Node.js versions (14.x, 16.x, 18.x, 20.x, 22.x, 26.x)
+# 3. Tests the built package on multiple Node.js versions (16.x, 18.x, 20.x, 22.x, 24.x, 26.x)
 # 4. Verifies the package can be installed and used correctly on each version
 # 5. Uses artifacts to share the built package between jobs efficiently
 #
@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [14.x, 16.x, 18.x, 20.x, 22.x, 26.x]
+        node-version: [16.x, 18.x, 20.x, 22.x, 24.x, 26.x]
       fail-fast: false
 
     steps:
