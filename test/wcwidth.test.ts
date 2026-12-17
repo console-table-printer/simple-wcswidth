@@ -9,7 +9,10 @@ describe('Wcwidth', () => {
     expect(wcwidth('H'.charCodeAt(0))).toBe(1);
   });
   it('Emoji', () => {
-    expect(wcwidth('😊'.charCodeAt(0))).toBe(1);
+    expect(wcwidth('😊'.codePointAt(0) as number)).toBe(2);
+  });
+  it('Regional indicator', () => {
+    expect(wcwidth(0x1f1e9)).toBe(1);
   });
   it('Non Spacing Chars', () => {
     expect(wcwidth(0x05c4)).toBe(0);

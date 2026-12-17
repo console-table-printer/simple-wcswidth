@@ -44,4 +44,27 @@ describe('Wcswidth', () => {
     expect(wcswidth('e\u0301')).toBe(1); // e with acute accent
     expect(wcswidth('a\u0308')).toBe(1); // a with umlaut
   });
+  it('Emoji', () => {
+    expect(wcswidth('✅')).toBe(2);
+    expect(wcswidth('🚀')).toBe(2);
+    expect(wcswidth('a🚀b✅')).toBe(6);
+    expect(wcswidth('🇩🇪')).toBe(2); // two regional indicators, 1 each
+    expect(wcswidth('✔')).toBe(1); // text presentation by default
+  });
+  it('Characters above U+FFFF count once, as in wcwidth.c', () => {
+    expect(wcswidth('\u845B\u{E0100}')).toBe(2); // CJK + variation selector
+    expect(
+      wcswidth(
+        '\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}'
+      )
+    ).toBe(2); // emoji flag (2) + tag characters (0)
+    expect(wcswidth('\u{1D167}')).toBe(0); // combining mark
+    expect(wcswidth('\u{1D400}')).toBe(1); // math bold A
+    expect(wcswidth('\u{20000}')).toBe(2); // CJK Extension B
+    expect(wcswidth('a\u{1D400}重')).toBe(4); // mixed
+  });
+  it('Words in different languages', () => {
+    expect(wcswidth('你好，世界')).toBe(10); // Chinese
+    expect(wcswidth('こんにちはカタカナ漢字')).toBe(22); // Japanese
+  });
 });

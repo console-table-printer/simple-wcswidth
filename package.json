@@ -1,7 +1,7 @@
 {
   "name": "simple-wcswidth",
   "version": "0.0.0",
-  "description": "Simplified JS/TS implementation of wcswidth() written by Markus Kuhn in C",
+  "description": "JS/TS implementation of wcswidth(), based on Markus Kuhn's C code and extended for emoji",
   "main": "dist/index.js",
   "types": "index.d.ts",
   "repository": "git@github.com:console-table-printer/simple-wcswidth.git",

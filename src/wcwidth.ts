@@ -29,9 +29,15 @@ import bisearch from './binary-search';
  *      ISO 8859-1 and WGL4 characters, Unicode control characters,
  *      etc.) have a column width of 1.
  *
+ * Beyond the original C code, emoji that are shown as pictures by default have
+ * a column width of 2.
+ *
  * This implementation assumes that wchar_t characters are encoded
  * in ISO 10646.
  */
+
+// regional indicators are Emoji_Presentation too, but narrow on their own
+const emoji = /(?!\p{Regional_Indicator})\p{Emoji_Presentation}/u;
 
 const mk_wcwidth = (ucs: number): number => {
   /* test for 8-bit control characters */
@@ -47,7 +53,16 @@ const mk_wcwidth = (ucs: number): number => {
     return 0;
   }
 
-  /* if we arrive here, ucs is not a combining or C0/C1 control character */
+  // just a safety range check to run faster: most text, including CJK, never reaches the regex,
+  // and invalid code points cannot make String.fromCodePoint throw
+  if (
+    ((ucs >= 0x231a && ucs <= 0x2b55) || (ucs >= 0x1f004 && ucs <= 0x1ffff)) &&
+    emoji.test(String.fromCodePoint(ucs))
+  ) {
+    return 2;
+  }
+
+  /* if we arrive here, ucs is not a combining, control or emoji character */
 
   return (
     1 +

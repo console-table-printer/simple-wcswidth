@@ -1,11 +1,10 @@
 <h1 align="center">simple-wcswidth</h1>
-<h3 align="center"> 🖥️ 💬 Simplified JS/TS implementation of wcwidth/wcswidth written by Markus Kuhn in C</h3>
+<h3 align="center"> 🖥️ 💬 JS/TS implementation of wcwidth/wcswidth, based on Markus Kuhn's C code and extended for emoji</h3>
 
 [![codecov](https://codecov.io/gh/console-table-printer/simple-wcswidth/graph/badge.svg?token=X4QPKTCB6A)](https://codecov.io/gh/console-table-printer/simple-wcswidth)
 [![npm version](https://badge.fury.io/js/simple-wcswidth.svg)](https://badge.fury.io/js/simple-wcswidth)
 [![install size](https://packagephobia.now.sh/badge?p=simple-wcswidth@latest)](https://packagephobia.now.sh/result?p=simple-wcswidth)
 [![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://github.com/semantic-release/semantic-release)
-
 
 # Why another wcswidth?
 
@@ -22,15 +21,30 @@ const { wcswidth, wcwidth } = require('simple-wcswidth');
 console.log(wcswidth('Yes 重要')); // 8
 console.log(wcswidth('请你')); // 4
 console.log(wcswidth('Hi')); // 2
+console.log(wcswidth('Done ✅')); // 7
 
-console.log(wcwidth('请'.charCodeAt(0))); // 2
+console.log(wcwidth('请'.codePointAt(0))); // 2
+console.log(wcwidth('🚀'.codePointAt(0))); // 2
 ```
 
-# What is simplified here?
+`wcwidth()` takes a code point, so use `codePointAt(0)`. `charCodeAt(0)` returns only half of a character such as 🚀.
 
-In the original [C code](https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c) there were 2 versions of `wcswidth()` I have included here only for first one, which is applicable for general use.
+# Widths by case
 
-About the second one(WHICH I DIDNT INCLUDE HERE), useful for users of CJK legacy encodings who want to migrate to UCS without changing the traditional terminal character-width behaviour. It is not otherwise recommended for general use.
+```js
+console.log(wcswidth('a')); // 1
+console.log(wcswidth('중')); // 2
+console.log(wcswidth('e\u0301')); // 1, é written as e + accent
+console.log(wcswidth('a\tb')); // -1, control character
+```
+
+# How does it differ from the original?
+
+On top of Kuhn's rules, emoji shown as pictures by default (such as ✅ and 🚀) are 2 columns wide. Which characters are emoji comes from the JavaScript engine (`\p{Emoji_Presentation}`), so the newest emoji need a recent Node.js or browser.
+
+In the original [C code](https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c) there are 2 versions of `wcswidth()`. Only the first one, for general use, is included here.
+
+The second one (not included here) is useful for users of CJK legacy encodings who want to migrate to UCS without changing the traditional terminal character-width behaviour. It is not otherwise recommended for general use.
 
 # Info Taken from Markus Kuhn's [C code](https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c)
 
